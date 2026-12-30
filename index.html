@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Enfilade gallery</title>
+<meta name="claude:search" content="An online art gallery and virtual museum website with 35 generative artworks painted live by code in nine coloured rooms, plus a new picture every day. Visitors brush paint onto a living hero picture, open and repaint works, download pictures, prints and phone or desktop wallpapers, walk in 3D, explore by torchlight, and type a word to commission a picture.">
+<meta name="description" content="Thirty-five pictures by painters made of code, and a new one every day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="top"><a class="name" href="#start">Enfilade</a><nav><a href="#today">Today</a><a href="#weather" class="wide">Rooms</a><a href="#commission" class="wide">Commission</a><button id="walkb">Walk in 3D</button><button id="lights">Lights off</button></nav></header>
+<main>
+<section id="start"><canvas id="wall" aria-label="A large picture that paints itself, then paints another over it. Move your pointer across it to help."></canvas>
+ <div class="paper" id="title"><h1>Enfilade gallery</h1><p>Thirty-five pictures by painters made of code, and a new one every day. Brush over this wall to uncover the next.</p><p class="row"><a class="btn go" href="#today">See today’s picture</a><button class="btn" id="walkc">Walk in 3D</button></p></div>
+ <div class="paper" id="now"><span id="nowt">Mixing the paint</span><button id="pause">Pause</button></div></section>
+<section id="today"><div class="in"><div id="leaf"><p id="dm"></p><p id="dn"></p><p id="dw"></p></div>
+ <button class="frame" id="dframe" aria-label="Open today’s picture"><canvas id="dc" role="img"></canvas></button>
+ <div id="dtext"><h2 id="dt">Today’s picture</h2><p id="dd"></p><p id="until"></p><button class="btn go" id="dopen">Open and download</button></div>
+ <div id="days"></div><button class="btn" id="older">Show every day so far</button></div></section>
+<div id="rooms"></div>
+<div id="clock"><div class="frame"><canvas id="cc" role="img" aria-label="A lighthouse by the sea at the hour you choose"></canvas></div><div id="turn"><label for="hour">Turn the clock</label><input type="range" id="hour" min="0" max="1000" value="760"><output id="time" for="hour"></output></div><p>This is one place at one hour. The pictures below refuse to choose. They borrow gold mending from Japanese kintsugi and the many viewpoints of cubism, then swap space for time.</p></div>
+<section id="commission"><div class="in"><div id="ask"><h2>Commission a picture</h2><p>Type a name, a place, a mood. The word decides every random choice, so the same word always paints the same picture. Change one letter and you get a different one.</p>
+ <label for="word">Your word</label><input id="word" maxlength="60" autocomplete="off" spellcheck="false" value="Monsoon">
+ <fieldset><legend>Painter</legend><div id="who"></div></fieldset>
+ <fieldset><legend>Finish</legend><div id="wear" class="chips"></div></fieldset>
+ <fieldset><legend>Shape</legend><div id="shape" class="chips"></div></fieldset></div>
+ <div id="easel"><div class="frame"><canvas id="made"></canvas></div><p id="madet"></p><div class="row" id="madeb"></div><p class="say" id="mades" role="status"></p></div></div></section>
+</main>
+<footer><div class="in"><p class="big">Every picture here is made by a program, in your browser, while you wait.</p><p>No image model, no photographs, no stock art. Repainting is free and there is no last copy. <a href="#start">Back to the front door</a></p></div></footer>
+
+<div id="dark" hidden></div>
+<dialog id="viewer" aria-labelledby="vt"><button class="btn" id="vx">Close</button><div id="vp"><canvas id="vc"></canvas></div><div id="vl"><h2 id="vt"></h2><p class="m" id="vm"></p><p id="vd"></p><div class="row"><button class="btn go" id="vr">Repaint</button><button class="btn" id="vo">Original</button><button class="btn" id="vb">Previous</button><button class="btn" id="vn">Next</button></div><h3>Download</h3><div class="get" id="vg"></div><p class="say" id="vs" role="status"></p></div></dialog>
+<dialog id="keep" aria-label="Save the picture"><div><p>This view can’t save files directly. Right-click the picture, or press and hold it, then choose Save image.</p><img id="ki" alt="Your picture, ready to save"><button class="btn go" id="kx">Done</button></div></dialog>
+
+<div id="walk" hidden><canvas id="view" tabindex="0" aria-label="Three-dimensional gallery. Use Next and Previous to visit each picture."></canvas><button class="btn go" id="out">Leave the rooms</button>
+ <div id="plate" class="paper" aria-live="polite"><div id="hello"><h2>Nine rooms in a row</h2><p id="hint">Click a picture to walk up to it. Drag to look around. Click the floor or use the arrow keys to walk.</p><div class="row"><button class="btn go" id="tour">Start the tour</button></div></div>
+ <div id="label" hidden><h2 id="lt"></h2><p class="m" id="lm"></p><div class="row two"><button class="btn go" id="next">Next</button><button class="btn" id="prev">Previous</button><button class="btn" id="open">Open picture</button><button class="btn" id="leave">Step back</button></div></div></div></div>
+<script src="art.js"></script><script src="art2.js"></script><script src="art3.js"></script><script src="works.js"></script><script src="three.min.js"></script><script src="walk.js"></script><script src="site.js"></script>
+</body></html>

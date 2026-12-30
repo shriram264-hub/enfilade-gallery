@@ -1,0 +1,2 @@
+importScripts('art.js', 'art2.js', 'art3.js');
+onmessage = async e => { const j = e.data; try { const a = paintTo(new OffscreenCanvas(1, 1), j.p, j.w, j.h, j.s, j.S, j.f); if (j.type) postMessage({ id: j.id, blob: await a.convertToBlob({ type: j.type, quality: .93 }) }); else { const b = a.transferToImageBitmap(); postMessage({ id: j.id, bmp: b }, [b]); } } catch (x) { postMessage({ id: j.id, err: String(x) }); } };
